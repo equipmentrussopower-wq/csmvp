@@ -6,13 +6,13 @@ export const getLanguageDirection = (languageCode: string): "ltr" | "rtl" => {
 };
 
 export const resolveBrowserLanguage = (
-  preferences: string[],
-  availableCodes: string[],
+  preferences: readonly string[],
+  availableCodes: readonly string[],
 ): string | undefined => {
   const available = availableCodes.map((code) => code.toLowerCase());
 
   for (const preference of preferences) {
-    const normalized = preference.trim().replaceAll("_", "-").toLowerCase();
+    const normalized = preference.trim().replace(/_/g, "-").toLowerCase();
     if (!normalized) continue;
 
     const exactMatch = available.find((code) => code === normalized);

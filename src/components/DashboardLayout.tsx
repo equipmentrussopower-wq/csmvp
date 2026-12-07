@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import ChaseLogo from "@/components/ChaseLogo";
 import { TopProgressBar } from "@/components/PageLoader";
 import { supabase } from "@/integrations/supabase/client";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -105,6 +106,7 @@ export const DashboardLayout: React.FC<{ children: React.ReactNode }> = ({ child
               </span>
             )}
           </button>
+          <LanguageSelector lightOnDark compact />
           <div 
             onClick={() => navigate("/profile")}
             className="h-9 w-9 flex items-center justify-center bg-[#1a6aad] rounded-full text-base font-bold cursor-pointer hover:bg-[#1a5fa0] transition-colors flex-shrink-0 border-2 border-white/30"

@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import ChaseLogo from "@/components/ChaseLogo";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
@@ -70,7 +71,10 @@ const Auth = () => {
   };
 
   return (
-    <div className="flex min-h-screen">
+    <div className="relative flex min-h-screen">
+      <div className="absolute right-4 top-4 z-50">
+        <LanguageSelector compact />
+      </div>
       {/* Left branding panel */}
       <div className="hidden lg:flex lg:w-1/2 bg-[#0E76C7] items-center justify-center p-12">
         <div className="text-white max-w-md">

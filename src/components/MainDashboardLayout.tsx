@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import ChaseLogo from "@/components/ChaseLogo";
 import { TopProgressBar } from "@/components/PageLoader";
 import { supabase } from "@/integrations/supabase/client";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -98,7 +99,7 @@ export const MainDashboardLayout: React.FC<{ children: React.ReactNode }> = ({ c
               className="w-full bg-white/20 border-none rounded-lg py-2 pl-9 pr-4 text-sm text-white placeholder:text-white/60 focus:ring-1 focus:ring-white/40 focus:outline-none transition-all"
             />
           </div>
-          
+          <LanguageSelector lightOnDark compact />
           <button
             onClick={() => navigate("/notifications")}
             className="p-1.5 hover:bg-white/10 rounded-full transition-colors relative flex-shrink-0"

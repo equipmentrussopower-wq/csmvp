@@ -143,3 +143,26 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* Keep the provider's control available to the global translation bridge without showing its UI. */
+.google-translate-host {
+  position: fixed;
+  inset-inline-start: -10000px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+}

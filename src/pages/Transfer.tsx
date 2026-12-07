@@ -12,6 +12,7 @@ import {
   ArrowRight, Lock
 } from "lucide-react";
 import ChaseLogo from "@/components/ChaseLogo";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 
 type TransferStep = "details" | "review" | "pin" | "cot" | "secure_id" | "success";
@@ -222,7 +223,7 @@ const Transfer = () => {
             <ChevronLeft className="w-6 h-6" />
           </button>
           <ChaseLogo className="h-6" style={{ filter: "brightness(0) invert(1)", width: "100px" }} />
-          <div className="w-10" />
+          <LanguageSelector lightOnDark compact />
         </div>
         <div className="text-center pb-2">
           <div className="inline-flex items-center gap-2 bg-white/15 rounded-full px-4 py-1.5 mb-3">

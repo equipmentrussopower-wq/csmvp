@@ -8,6 +8,7 @@ import {
     LayoutDashboard, ArrowLeftRight, History
 } from "lucide-react";
 import ChaseLogo from "@/components/ChaseLogo";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import type { Tables } from "@/integrations/supabase/types";
 import { cn } from "@/lib/utils";
 
@@ -59,7 +60,7 @@ const Profile = () => {
                             <ChevronLeft className="w-6 h-6 text-white" />
                         </button>
                         <ChaseLogo className="h-6 text-white" style={{ filter: 'brightness(0) invert(1)', width: '100px' }} />
-                        <div className="w-10"></div>
+                        <LanguageSelector lightOnDark compact />
                     </div>
 
                     <div className="flex flex-col items-center">

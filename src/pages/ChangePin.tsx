@@ -10,6 +10,7 @@ import {
     CheckCircle2, XCircle, ShieldCheck
 } from "lucide-react";
 import ChaseLogo from "@/components/ChaseLogo";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 const ChangePin = () => {
     const { user } = useAuth();
@@ -59,7 +60,7 @@ const ChangePin = () => {
                         className="h-6"
                         style={{ filter: "brightness(0) invert(1)", width: "100px" }}
                     />
-                    <div className="w-10" />
+                    <LanguageSelector lightOnDark compact />
                 </div>
 
                 <div className="text-center pb-2">

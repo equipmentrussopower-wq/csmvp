@@ -10,6 +10,7 @@ import {
   RefreshCw, ArrowUpRight, ArrowDownLeft, Landmark
 } from "lucide-react";
 import ChaseLogo from "@/components/ChaseLogo";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 const Accounts = () => {
   const { user } = useAuth();
@@ -67,9 +68,12 @@ const Accounts = () => {
             <ChevronLeft className="w-6 h-6" />
           </button>
           <ChaseLogo className="h-6" style={{ filter: "brightness(0) invert(1)", width: "100px" }} />
-          <button onClick={() => setHideBalances(v => !v)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
-            {hideBalances ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-          </button>
+          <div className="flex items-center gap-1">
+            <LanguageSelector lightOnDark compact />
+            <button onClick={() => setHideBalances(v => !v)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
+              {hideBalances ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
 
         {/* Total portfolio */}

@@ -11,6 +11,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { useToast } from "@/hooks/use-toast";
 import { Badge } from "@/components/ui/badge";
 import ChaseLogo from "@/components/ChaseLogo";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import { CheckCircle2, Clock, XCircle, ShieldCheck, User, FileText, Lock, Upload, Image as ImageIcon } from "lucide-react";
 import { hashPin } from "@/lib/crypto";
 
@@ -148,7 +149,8 @@ const KYC = () => {
 
     if (step === "submitted") {
         return (
-            <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+            <div className="relative min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+                <div className="absolute right-4 top-4 z-50"><LanguageSelector compact /></div>
                 <div className="w-full max-w-md text-center space-y-6">
                     <ChaseLogo className="h-10 w-auto text-gray-900 mx-auto" />
                     <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-10 space-y-4">
@@ -177,7 +179,8 @@ const KYC = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+        <div className="relative min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+            <div className="absolute right-4 top-4 z-50"><LanguageSelector compact /></div>
             <div className="w-full max-w-lg space-y-6">
                 {/* Header */}
                 <div className="text-center space-y-2">
