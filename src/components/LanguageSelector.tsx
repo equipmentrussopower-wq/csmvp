@@ -9,9 +9,21 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+
+const TRANSLATION_CONSENT_KEY = "edubank-translation-consent";
 
 type LanguageSelectorProps = {
   lightOnDark?: boolean;
@@ -20,13 +32,42 @@ type LanguageSelectorProps = {
 
 export const LanguageSelector = ({ lightOnDark = false, compact = false }: LanguageSelectorProps) => {
   const [open, setOpen] = useState(false);
+  const [consentOpen, setConsentOpen] = useState(false);
+  const [pendingLanguage, setPendingLanguage] = useState<string>();
+  const [hasConsent, setHasConsent] = useState(() => {
+    try {
+      return window.localStorage.getItem(TRANSLATION_CONSENT_KEY) === "accepted";
+    } catch {
+      return false;
+    }
+  });
   const { language, languages, suggestedLanguage, isReady, hasFailed, setLanguage } = useTranslation();
   const currentLanguage = languages.find((item) => item.code === language) ?? languages[0];
   const suggestion = languages.find((item) => item.code === suggestedLanguage);
 
   const chooseLanguage = (code: string) => {
+    if (code !== "en" && !hasConsent) {
+      setPendingLanguage(code);
+      setConsentOpen(true);
+      setOpen(false);
+      return;
+    }
     setLanguage(code);
     setOpen(false);
+  };
+
+  const continueTranslation = () => {
+    const languageCode = pendingLanguage;
+    try {
+      window.localStorage.setItem(TRANSLATION_CONSENT_KEY, "accepted");
+      setHasConsent(true);
+    } catch {
+      // Consent is kept for the current page when browser storage is disabled.
+      setHasConsent(true);
+    }
+    setPendingLanguage(undefined);
+    setConsentOpen(false);
+    if (languageCode) setLanguage(languageCode);
   };
 
   return (
@@ -36,6 +77,7 @@ export const LanguageSelector = ({ lightOnDark = false, compact = false }: Langu
           type="button"
           variant="outline"
           size="sm"
+          data-language-selector
           aria-label={`Choose language. Current language: ${currentLanguage.label}`}
           title="Choose language"
           className={cn(
@@ -44,11 +86,11 @@ export const LanguageSelector = ({ lightOnDark = false, compact = false }: Langu
           )}
         >
           <Languages className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className="shrink-0" aria-hidden="true">{currentLanguage.flag}</span>
+          <span className="shrink-0" aria-hidden="true" translate="no">{currentLanguage.flag}</span>
           <span className={cn("max-w-28 truncate", compact && "hidden sm:inline")}>
             {currentLanguage.label}
           </span>
-          {compact && <span className="text-xs uppercase sm:hidden">{currentLanguage.code}</span>}
+          {compact && <span className="text-xs uppercase sm:hidden" translate="no">{currentLanguage.code}</span>}
           <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-70" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
@@ -91,6 +133,26 @@ export const LanguageSelector = ({ lightOnDark = false, compact = false }: Langu
           </p>
         )}
       </PopoverContent>
+      <AlertDialog
+        open={consentOpen}
+        onOpenChange={(nextOpen) => {
+          setConsentOpen(nextOpen);
+          if (!nextOpen) setPendingLanguage(undefined);
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Translate with Google?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Google may process text visible on this page, including personal or banking details, to provide translation. Continue only if you are comfortable sharing that information with Google.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={() => setPendingLanguage(undefined)}>Keep English</AlertDialogCancel>
+            <AlertDialogAction onClick={continueTranslation}>Continue</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Popover>
   );
 };

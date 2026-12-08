@@ -145,6 +145,10 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
       const translateWindow = window as GoogleTranslateWindow;
       const TranslateElement = translateWindow.google?.translate?.TranslateElement;
       if (!TranslateElement) return;
+      if (callbackTimer !== undefined) {
+        window.clearTimeout(callbackTimer);
+        callbackTimer = undefined;
+      }
 
       initialized = true;
       try {

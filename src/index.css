@@ -158,6 +158,13 @@
   display: none !important;
 }
 
+iframe.skiptranslate,
+.goog-te-banner-frame,
+.goog-te-menu-frame,
+#goog-gt-tt {
+  display: none !important;
+}
+
 body {
   top: 0 !important;
 }
