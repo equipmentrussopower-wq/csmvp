@@ -28,6 +28,9 @@ export const resolveBrowserLanguage = (
     }
 
     const baseLanguage = normalized.split("-")[0];
+    const genericMatch = available.find((code) => code === baseLanguage);
+    if (genericMatch) return availableCodes[available.indexOf(genericMatch)];
+
     const baseMatch = available.find((code) => code.split("-")[0] === baseLanguage);
     if (baseMatch) return availableCodes[available.indexOf(baseMatch)];
 

@@ -6,6 +6,10 @@ describe("language preferences", () => {
     expect(resolveBrowserLanguage(["fr-CA", "en-US"], ["en", "fr", "es"])).toBe("fr");
   });
 
+  it("prefers a generic language option over a different regional variant", () => {
+    expect(resolveBrowserLanguage(["fr-FR"], ["fr-CA", "fr"])).toBe("fr");
+  });
+
   it("resolves Traditional Chinese browser locales to the matching option", () => {
     expect(resolveBrowserLanguage(["zh-Hant-TW"], ["en", "zh-CN", "zh-TW"])).toBe("zh-TW");
   });
